@@ -1,0 +1,2 @@
+ALTER TABLE inscricao
+ADD COLUMN telefone VARCHAR(20);

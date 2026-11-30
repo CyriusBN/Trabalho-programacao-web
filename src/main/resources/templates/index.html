@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masterclass: Sua Primeira Vaga como Programador</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header id="main-header">
+        <div class="container">
+            <span class="logo-text">🚀 DevStart Academy</span>
+        </div>
+    </header>
+
+    <main class="container main-layout">
+        
+        <div class="content-column">
+            <section id="hero">
+                <h1>Masterclass: Como Conquistar sua Primeira Vaga como Programador</h1>
+                <p class="event-subtitle">Descubra o mapa do topo para dominar as tecnologias mais requisitadas do mercado e passar em entrevistas, mesmo sem experiência prévia.</p>
+                <p class="event-date"><strong>Data:</strong> Quinta-feira | <strong>Horário:</strong> 20:00h (Horário de Brasília)</p>
+                <span class="event-badge">Evento 100% Online e Gratuito</span>
+            </section>
+
+            <section id="benefits">
+                <h2>O que você vai aprender nesta aula ao vivo:</h2>
+                <ul>
+                    <li><strong>O Guia de Estudos Definitivo:</strong> Entenda a ordem exata para aprender HTML, CSS, JavaScript e o ecossistema do back-end.</li>
+                    <li><strong>Construção de Portfólio:</strong> Como apresentar projetos que chamam a atenção de recrutadores no GitHub.</li>
+                    <li><strong>Estratégia de Entrevista:</strong> Como se comportar e resolver testes técnicos mesmo sentindo o "frio na barra".</li>
+                    <li><strong>Networking Eficiente:</strong> Como usar o LinkedIn para fazer as vagas chegarem até você.</li>
+                </ul>
+            </section>
+
+            <aside id="speaker-info">
+                <h2>Quem será seu mentor?</h2>
+                <div class="speaker-card">
+                    <img th:src="@{/img/palestrante.png}" width="50" height="50" alt="Foto da Professora Mariana Silva">
+                    <div class="speaker-bio">
+                        <h3>Prof. Mariana Silva</h3>
+                        <p>Engenheira de Software Senior com mais de 8 anos de experiência no mercado internacional. Já ajudou mais de 500 alunos a migrarem de carreira.</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <section id="registration-card">
+            <h2>Garanta sua Vaga Gratuita</h2>
+            <p>Preencha os campos abaixo para receber o link de acesso e o material de apoio.</p>
+
+            <form 	th:action="@{/inscricoes}"
+					th:object="${inscricao}"
+					method="post" id="teste_form"> <!--id="lead-form"-->
+
+				<div class="form-group">
+                    <label for="nome">Nome Completo:</label>
+                    <input type="text" th:field="*{nome}" placeholder="Digite seu nome completo" required>
+					<span class="field-error"
+						th:if="${#fields.hasErrors('nome')}"
+						th:errors="*{nome}">
+					</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail Principal:</label>
+                    <input type="email" th:field="*{email}" placeholder="seu.email@exemplo.com" required>
+					<span class="field-error"
+						th:if="${#fields.hasErrors('email')}"
+						th:errors="*{email}">
+					</span>
+                </div>
+
+                <!-- CAMPO: TELEFONE -->
+                <div class="form-group">
+                    <label for="telefone">Telefone:</label>
+                    <input type="tel"
+                           th:field="*{telefone}"
+                           placeholder="(12) 99999-9999"
+                           maxlength="20">
+                    <span class="field-error"
+                          th:if="${#fields.hasErrors('telefone')}"
+                          th:errors="*{telefone}">
+                    </span>
+                </div>
+
+                <div class="form-group">
+                    <label for="nivel">Seu nível atual em programação:</label>
+                    <select th:field="*{nivel}" required>
+                        <option value="" disabled selected>Selecione uma opção...</option>
+                        <option value="iniciante">Nunca escrevi uma linha de código</option>
+                        <option value="basico">Conheço o básico de lógica, sem projetos</option>
+                        <option value="intermediario">Já consigo criar páginas simples</option>
+                    </select>
+					<span class="field-error"
+						th:if="${#fields.hasErrors('nivel')}"
+						th:errors="*{nivel}">
+					</span>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="aceita-certificado" th:field="*{aceitaCertificado}"> <!--value="true" checked-->
+                    <label for="aceita-certificado">Quero receber o certificado de participação gratuito.</label>
+                </div>
+
+                <button type="submit" id="btn-submit">Quero Garantir Minha Vaga 🚀</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer id="main-footer">
+        <p>&copy; 2026 DevStart Academy. Todos os direitos reservados.</p>
+        <p>Ao se inscrever, você concorda com nossas Políticas de Privacidade.</p>
+    </footer>
+
+    <!--script th:src="@{/js/script.js}"></script-->
+</body>
+</html>

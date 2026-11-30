@@ -1,0 +1,300 @@
+/* ==========================================================================
+   1. VARIÁVEIS GLOBAIS E PALETA DE CORES (Abordagem profissional)
+   ========================================================================== */
+:root {
+    --primary-color: #6366f1;       /* Roxo moderno (Identidade Dev) */
+    --primary-hover: #4f46e5;       /* Roxo mais escuro para estados de hover */
+    --secondary-color: #10b981;     /* Verde esmeralda para CTAs e Badges */
+    --text-color: #1f2937;          /* Cinza escuro para excelente leitura */
+    --text-light: #4b5563;         /* Cinza médio para subtítulos e labels */
+    --bg-body: #f9fafb;             /* Fundo da página levemente acinzentado */
+    --bg-card: #ffffff;             /* Fundo branco puro para contrastar cards */
+    --border-color: #e5e7eb;        /* Linhas divisórias suaves */
+    --font-stack: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ==========================================================================
+   2. RESET DE ESTILOS (Essencial para remover padrões dos navegadores)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Garante que padding não quebre a largura dos elementos */
+}
+
+body {
+    font-family: var(--font-stack);
+    background-color: var(--bg-body);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   3. ELEMENTOS DE LAYOUT REUTILIZÁVEIS
+   ========================================================================== */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   4. CABEÇALHO (Header)
+   ========================================================================== */
+#main-header {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    padding: 20px 0;
+}
+
+.logo-text {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* ==========================================================================
+   5. ESTRUTURA PRINCIPAL (Grid/Flexbox para criar as colunas)
+   ========================================================================== */
+.main-layout {
+    display: flex;
+    flex-direction: column; /* Padrão mobile-first (empilhado) */
+    gap: 40px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+/* Estilização da coluna de conteúdo informativo */
+.content-column {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+/* ==========================================================================
+   6. SEÇÃO HERO E ELEMENTOS DE CONTEÚDO
+   ========================================================================== */
+#hero h1 {
+    font-size: 2.25rem;
+    line-height: 1.2;
+    color: #111827;
+    margin-bottom: 15px;
+}
+
+.event-subtitle {
+    font-size: 1.125rem;
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+.event-date {
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+/* Distintivo de evento gratuito */
+.event-badge {
+    display: inline-block;
+    background-color: #ecfdf5;
+    color: var(--secondary-color);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* Seção de Benefícios (Lista) */
+#benefits h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+#benefits ul {
+    list-style: none; /* Remove as bolinhas padrão */
+}
+
+#benefits li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 12px;
+    color: var(--text-light);
+}
+
+/* Marcador customizado para a lista usando pseudo-elemento */
+#benefits li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+
+/* Perfil do Palestrante */
+#speaker-info h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.speaker-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: var(--bg-card);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.speaker-card img {
+    border-radius: 50%; /* Transforma a foto em círculo */
+    object-fit: cover;
+}
+
+.speaker-bio h3 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.speaker-bio p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+/* ==========================================================================
+   7. CARD DO FORMULÁRIO DE CAPTURA
+   ========================================================================== */
+#registration-card {
+    background-color: var(--bg-card);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); /* Sombra leve elegante */
+    align-self: flex-start; /* Impede o card de esticar no desktop */
+    width: 100%;
+}
+
+#registration-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+#registration-card > p {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    margin-bottom: 25px;
+}
+
+/* Grupos de campos do formulário */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+/* Inputs de texto, e-mail e select unificados */
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Efeito de foco nos inputs */
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* Ajuste específico para o grupo de checkbox */
+.form-group.checkbox-group {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.form-group.checkbox-group input {
+    margin-top: 4px;
+}
+
+.form-group.checkbox-group label {
+    font-weight: normal;
+    font-size: 0.875rem;
+    color: var(--text-light);
+}
+
+/* Botão de Envio (CTA) */
+#btn-submit {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 10px;
+}
+
+#btn-submit:hover {
+    background-color: var(--primary-hover);
+}
+
+/* ==========================================================================
+   8. RODAPÉ (Footer)
+   ========================================================================== */
+#main-footer {
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 60px;
+    font-size: 0.875rem;
+    color: var(--text-light);
+}
+
+#main-footer p:first-child {
+    margin-bottom: 5px;
+}
+
+/* ==========================================================================
+   9. MEDIA QUERIES (Responsividade para Desktop)
+   ========================================================================== */
+@media (min-width: 768px) {
+    .main-layout {
+        flex-direction: row; /* Transforma em duas colunas paralelas */
+        align-items: flex-start;
+    }
+
+    .content-column {
+        flex: 1; /* Ocupa o espaço flexível da esquerda */
+    }
+
+    #registration-card {
+        width: 400px; /* Mantém a largura fixa ideal do formulário na direita */
+        position: sticky;
+        top: 40px; /* Faz o formulário seguir a rolagem se a página for longa */
+    }
+	
+	.field-error {
+	    color: red;
+	    font-size: 0.85em;
+	    margin-top: 5px;
+	}
+}
